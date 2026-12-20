@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress Journal — Nastaran Nasiri</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0c10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e88'/%3E%3Ctext x='32' y='44' font-family='Impact,Arial Black' font-size='30' text-anchor='middle' fill='%230c0c10'%3ENN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/members.css">
+</head>
+<body class="mp">
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="dot"><span></span></div></div>
+
+<header class="header is-solid">
+  <a href="index.html" class="brand"><span class="mark">NN</span><span class="nm">NASTARAN NASIRI<small data-i18n="mp.title">PROGRESS JOURNAL</small></span></a>
+  <div class="head-right">
+    <div class="lang"><button data-lang="en" class="on">EN</button><i>|</i><button data-lang="fa">فا</button></div>
+    <a href="index.html" class="link-arrow" data-i18n="mp.back">← Back to site</a>
+  </div>
+</header>
+
+<!-- ============ AUTH ============ -->
+<section id="auth" class="auth">
+  <div class="auth-art">
+    <img src="../assets/img/ig_23.jpg" alt="" aria-hidden="true">
+    <div class="auth-copy">
+      <span class="label" data-i18n="mb.label">For clients</span>
+      <h1 class="display"><span data-i18n="mb.h1">Your body</span><br><span class="pink" data-i18n="mb.h2">journal</span></h1>
+      <p class="lead" data-i18n="mp.sub">Track your body week by week. The first 6 months are free.</p>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="tabs"><button class="on" data-tab="signup" data-i18n="mp.signup">Create account</button><button data-tab="login" data-i18n="mp.login">Log in</button></div>
+    <form id="f-signup" class="auth-form on" novalidate>
+      <div class="field"><label data-i18n="mp.name">Name</label><input name="name" required autocomplete="name"></div>
+      <div class="field"><label data-i18n="mp.email">Email</label><input name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label data-i18n="mp.pass">Password</label><input name="password" type="password" minlength="6" required autocomplete="new-password"></div>
+      <div class="field"><label data-i18n="mp.code">Client code (from your coach)</label><input name="code" placeholder="NN-2026" autocomplete="off"></div>
+      <p class="err-msg" aria-live="polite"></p>
+      <button class="btn btn-pink wide" type="submit"><span data-i18n="mp.create">Create my journal</span> <span class="arr">→</span></button>
+    </form>
+    <form id="f-login" class="auth-form" novalidate>
+      <div class="field"><label data-i18n="mp.email">Email</label><input name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label data-i18n="mp.pass">Password</label><input name="password" type="password" required autocomplete="current-password"></div>
+      <p class="err-msg" aria-live="polite"></p>
+      <button class="btn btn-pink wide" type="submit"><span data-i18n="mp.enter">Enter my journal</span> <span class="arr">→</span></button>
+    </form>
+    <div class="or"><span>or</span></div>
+    <button class="btn btn-ghost wide" id="demo-btn" data-i18n="mp.demo">Try the demo account</button>
+    <p class="fine" data-i18n="mp.privacy">Demo: data is stored only in this browser.</p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dash" class="dash" hidden>
+  <div class="dash-head">
+    <div>
+      <span class="label"><span data-i18n="mp.hi">Hi</span>&nbsp;<b class="u-name"></b></span>
+      <h1 class="display"><span data-i18n="mp.title">Progress journal</span></h1>
+    </div>
+    <div class="trial">
+      <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg>
+      <div><b class="trial-days">180</b><small data-i18n="mp.trial">free days left</small></div>
+      <button class="btn btn-ghost btn-sm" id="logout" data-i18n="mp.logout">Log out</button>
+    </div>
+  </div>
+  <div class="trial-banner" hidden>Your free 6 months are over — keep your journal for <b>AED 19 / month</b>. <a class="btn btn-pink btn-sm" href="#">Subscribe</a></div>
+
+  <div class="kpis">
+    <div class="kpi"><small data-i18n="mp.k1">Weight change</small><b class="k-weight">—</b></div>
+    <div class="kpi"><small data-i18n="mp.k2">Waist change</small><b class="k-waist">—</b></div>
+    <div class="kpi"><small data-i18n="mp.k3">Check-ins</small><b class="k-count">0</b></div>
+    <div class="kpi"><small data-i18n="mp.k4">Week</small><b class="k-week">1</b></div>
+  </div>
+
+  <div class="dash-grid">
+    <form class="panel" id="f-check" novalidate>
+      <h3 class="display" data-i18n="mp.add">New check-in</h3>
+      <div class="grid2">
+        <div class="field"><label data-i18n="mp.date">Date</label><input type="date" name="date" required></div>
+        <div class="field"><label data-i18n="mp.weight">Weight (kg)</label><input type="number" step="0.1" name="weight" required></div>
+        <div class="field"><label data-i18n="mp.waist">Waist (cm)</label><input type="number" step="0.5" name="waist"></div>
+        <div class="field"><label data-i18n="mp.hips">Hips (cm)</label><input type="number" step="0.5" name="hips"></div>
+      </div>
+      <label class="drop" data-cursor="UPLOAD">
+        <input type="file" name="photo" accept="image/*">
+        <span class="drop-empty"><b>+</b><span data-i18n="mp.photo">Progress photo</span></span>
+        <img class="drop-prev" alt="" hidden>
+      </label>
+      <div class="field"><label data-i18n="mp.notes">Notes</label><textarea name="notes" rows="2"></textarea></div>
+      <button class="btn btn-pink wide" type="submit"><span data-i18n="mp.save">Save check-in</span> <span class="arr">→</span></button>
+    </form>
+
+    <div class="panel">
+      <div class="panel-head"><h3 class="display" data-i18n="mp.chart">Progress chart</h3>
+        <div class="seg"><button class="on" data-metric="weight">KG</button><button data-metric="waist">WAIST</button><button data-metric="hips">HIPS</button></div></div>
+      <canvas id="chart" height="300"></canvas>
+    </div>
+
+    <div class="panel span2">
+      <div class="panel-head"><h3 class="display" data-i18n="mp.compare">Before / after</h3>
+        <div class="cmp-sel"><label><span data-i18n="mp.from">From</span> <select id="cmp-a"></select></label><label><span data-i18n="mp.to">To</span> <select id="cmp-b"></select></label></div></div>
+      <div class="ba cmp" data-cursor="DRAG">
+        <img class="before" alt="Before">
+        <img class="after" alt="After">
+        <div class="handle"></div>
+        <span class="tag b cmp-la">—</span><span class="tag a cmp-lb">—</span>
+      </div>
+    </div>
+
+    <div class="panel span2">
+      <h3 class="display" data-i18n="mp.timeline">Timeline</h3>
+      <p class="empty" data-i18n="mp.empty">No check-ins yet. Add your first photo and weight!</p>
+      <div class="timeline"></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script src="js/members.js"></script>
+</body>
+</html>

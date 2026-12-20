@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress Journal — Nastaran Nasiri</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' letter-spacing='-2' text-anchor='middle' fill='white'%3ENN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/members.css">
+</head>
+<body class="mp">
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"><span></span></div></div>
+
+<header class="header">
+  <a href="index.html" class="brand" aria-label="Nastaran Nasiri — back to the site">
+    <span class="brand-n">Nastaran Nasiri</span><span class="brand-s mono">Progress journal</span>
+  </a>
+  <div class="head-right">
+    <a href="../index.html" class="vswitch mono" title="Switch website version (back to the chooser)">V2 ⇄ V1</a>
+    <a href="index.html" class="head-link back">← Back to site</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ AUTH ============ -->
+<section id="auth" class="auth">
+  <div class="auth-art dark">
+    <img src="../assets/img/ig_12.jpg" alt="" aria-hidden="true" class="bw">
+    <div class="auth-copy">
+      <span class="mono">(N°09) For clients</span>
+      <h1 class="auth-title">Your body <em class="serif">journal.</em></h1>
+      <p class="lead">Track your body week by week. The first 6 months are free.</p>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="tabs" role="tablist" aria-label="Account">
+      <button type="button" class="on" role="tab" aria-selected="true" aria-controls="f-signup" id="tab-signup" data-tab="signup">Create account</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="f-login" id="tab-login" data-tab="login">Log in</button>
+    </div>
+    <form id="f-signup" class="auth-form on" role="tabpanel" aria-labelledby="tab-signup" novalidate>
+      <div class="field"><label for="su-name">Name</label><input id="su-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="su-pass">Password</label><input id="su-pass" name="password" type="password" minlength="6" required autocomplete="new-password"></div>
+      <div class="field"><label for="su-code">Client code (from your coach)</label><input id="su-code" name="code" placeholder="NN-2026" autocomplete="off"></div>
+      <p class="err-msg mono" aria-live="polite"></p>
+      <button class="btn btn-solid wide" type="submit">Create my journal <span class="arr">→</span></button>
+    </form>
+    <form id="f-login" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+      <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" required autocomplete="current-password"></div>
+      <p class="err-msg mono" aria-live="polite"></p>
+      <button class="btn btn-solid wide" type="submit">Enter my journal <span class="arr">→</span></button>
+    </form>
+    <div class="or mono"><span>or</span></div>
+    <button class="btn btn-line wide" id="demo-btn" type="button">Try the demo account</button>
+    <p class="fine mono">Demo: data is stored only in this browser.</p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dash" class="dash" hidden>
+  <div class="dash-head">
+    <div>
+      <span class="mono">Hi&nbsp;<b class="u-name"></b> — welcome back</span>
+      <h1 class="dash-title">Progress <em class="serif">journal.</em></h1>
+    </div>
+    <div class="trial">
+      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg>
+      <div><b class="trial-days">180</b><small class="mono">free days left</small></div>
+      <button class="btn btn-line btn-sm" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+  <div class="trial-banner" hidden><span>Your free 6 months are over — keep your journal for <b>AED 19 / month</b>.</span> <a class="btn btn-invert btn-sm" href="#">Subscribe</a></div>
+
+  <div class="kpis">
+    <div class="kpi"><small class="mono">01 / Weight change</small><b class="k-weight">—</b></div>
+    <div class="kpi"><small class="mono">02 / Waist change</small><b class="k-waist">—</b></div>
+    <div class="kpi"><small class="mono">03 / Check-ins</small><b class="k-count">0</b></div>
+    <div class="kpi"><small class="mono">04 / Week</small><b class="k-week">1</b></div>
+  </div>
+
+  <div class="dash-grid">
+    <form class="panel" id="f-check" novalidate aria-labelledby="h-add">
+      <h2 class="panel-title" id="h-add">New check-in</h2>
+      <div class="grid2">
+        <div class="field"><label for="ck-date">Date</label><input id="ck-date" type="date" name="date" required></div>
+        <div class="field"><label for="ck-weight">Weight (kg)</label><input id="ck-weight" type="number" step="0.1" min="20" max="400" inputmode="decimal" name="weight" required></div>
+        <div class="field"><label for="ck-waist">Waist (cm)</label><input id="ck-waist" type="number" step="0.5" min="20" max="300" inputmode="decimal" name="waist"></div>
+        <div class="field"><label for="ck-hips">Hips (cm)</label><input id="ck-hips" type="number" step="0.5" min="20" max="300" inputmode="decimal" name="hips"></div>
+      </div>
+      <label class="drop" data-cursor="Upload">
+        <input type="file" name="photo" accept="image/*" aria-label="Progress photo">
+        <span class="drop-empty"><b>+</b><span class="mono">Progress photo</span></span>
+        <img class="drop-prev" alt="Selected progress photo preview" hidden>
+      </label>
+      <div class="field"><label for="ck-notes">Notes</label><textarea id="ck-notes" name="notes" rows="2"></textarea></div>
+      <button class="btn btn-solid wide" type="submit">Save check-in <span class="arr">→</span></button>
+    </form>
+
+    <div class="panel">
+      <div class="panel-head"><h2 class="panel-title">Progress chart</h2>
+        <div class="seg" role="group" aria-label="Chart metric"><button type="button" class="on" aria-pressed="true" data-metric="weight">KG</button><button type="button" aria-pressed="false" data-metric="waist">WAIST</button><button type="button" aria-pressed="false" data-metric="hips">HIPS</button></div></div>
+      <canvas id="chart" height="300" role="img" aria-label="Progress chart"></canvas>
+    </div>
+
+    <div class="panel span2">
+      <div class="panel-head"><h2 class="panel-title">Before / after</h2>
+        <div class="cmp-sel"><label><span class="mono">From</span> <select id="cmp-a" aria-label="Compare from date"></select></label><label><span class="mono">To</span> <select id="cmp-b" aria-label="Compare to date"></select></label></div></div>
+      <div class="ba cmp" data-cursor="Drag" role="slider" tabindex="0" aria-label="Compare two progress photos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="before" alt="Earlier progress photo">
+        <img class="after" alt="Later progress photo">
+        <div class="handle" aria-hidden="true"><span>⟷</span></div>
+        <span class="tag b mono cmp-la">—</span><span class="tag a mono cmp-lb">—</span>
+      </div>
+      <p class="cmp-empty mono" hidden>Add check-ins with photos to compare two dates.</p>
+    </div>
+
+    <div class="panel span2">
+      <h2 class="panel-title">Timeline</h2>
+      <p class="empty mono">No check-ins yet. Add your first photo and weight.</p>
+      <div class="timeline"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="toast mono" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/members.js"></script>
+</body>
+</html>

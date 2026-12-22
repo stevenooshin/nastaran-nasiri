@@ -164,7 +164,17 @@ footer{background:var(--plum);color:var(--on-dark-2);font-size:13px;padding:22px
 .fill{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1) .15s}
 .in .fill,.fill.in{transform:scaleX(1)}
 .no-js .rv{opacity:1;transform:none}.no-js .fill{transform:none}
-@media (prefers-reduced-motion:reduce){.rv,.fill{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html:not(.motion-on) .rv,html:not(.motion-on) .fill{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto}}
+html.motion-off .rv,html.motion-off .fill{opacity:1!important;transform:none!important;transition:none!important}
+.mtoggle{display:none;align-items:center;gap:8px;font:700 12px/1 var(--body);color:var(--on-dark);background:none;border:1px solid var(--plum-line);border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+body:not(.no-js) .mtoggle{display:inline-flex}
+.mtoggle i{width:26px;height:14px;border-radius:999px;background:var(--plum-line);position:relative;transition:background .3s}
+.mtoggle i::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--on-dark);transition:transform .3s}
+.mtoggle[aria-pressed="true"] i{background:var(--pink)}
+.mtoggle[aria-pressed="true"] i::after{transform:translateX(12px)}
+.mtoggle:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (max-width:420px){.mtoggle span{display:none}.mtoggle{padding:8px}}
+@media (max-width:360px){.top .wrap{gap:6px}.tabs{gap:4px}.tabs a{padding:6px 8px;font-size:11px}.mtoggle{padding:6px}}
 
 /* responsive */
 @media (max-width:980px){
@@ -192,7 +202,41 @@ footer{background:var(--plum);color:var(--on-dark-2);font-size:13px;padding:22px
   .tbl.stack tr.hl{background:var(--blush-2)} .tbl.stack tr.hl td{background:none}
 }
 @media (max-width:420px){ .g3{grid-template-columns:1fr 1fr} .card .num{font-size:40px} }
+.card{min-width:0}
+@media (max-width:360px){ .card{padding:16px} .card .num{font-size:32px} .card .num.sm{font-size:28px} }
+
+/* motion graphics: every hidden/initial state is set from JS (GSAP); without JS all of this is inert */
+.top .prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--pink);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:hidden}
+.hero-media{position:relative;overflow:hidden;min-width:0}
+.pre .hero .txt>*,.pre .hero-media{visibility:hidden}
+.gs .rv{opacity:1;transform:none;transition:none}
+.gs .fill{transform:none;transition:none}
+.gs main{background:#14071A}
+.gs main>section:not(.dark):not(.pinkbg){background:var(--blush)}
+.sw{display:inline-block;white-space:nowrap}
+.sc{display:inline-block}
+.ck{display:block}
+.tl{position:relative}
+.tl-line{position:absolute;left:0;top:0;width:100%;height:4px;background:var(--pink);transform-origin:0 50%;pointer-events:none}
+.drawn>div::before{transform:scale(0);transition:transform .55s cubic-bezier(.34,1.9,.64,1)}
+.drawn>div.lit::before{transform:scale(1)}
+.drawn>div>*{opacity:.28;transition:opacity .5s ease}
+.drawn>div.lit>*{opacity:1}
+.hs{overflow:hidden;position:relative;padding-bottom:24px}
+.hs::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--plum-line)}
+.hs>.grid{display:flex;width:max-content}
+.hs .week{width:min(440px,38vw);flex:none}
+.hbar{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--pink);transform-origin:0 50%}
+.gs .tbl tr.hl td{position:relative}
+.gs .tbl tr.hl td::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,46,136,0),rgba(255,46,136,.3),rgba(255,46,136,0));opacity:0;pointer-events:none}
+.gs .tbl tr.glow td::after{animation:glow 1.4s ease 2}
+@keyframes glow{50%{opacity:1}}
+@media (max-width:980px){ .tl-line{left:-4px;width:4px;height:100%;transform-origin:50% 0} }
 </style>
+<script>(function(){var h=document.documentElement,p=null;try{p=localStorage.getItem('nn-motion')}catch(e){}var os=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);var on=p==='on'?true:p==='off'?false:!os;h.classList.add(on?'motion-on':'motion-off');if(on){h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},2500)}})()</script>
 </head>
 <body class="no-js">
 <header class="top">
@@ -203,12 +247,14 @@ footer{background:var(--plum);color:var(--on-dark-2);font-size:13px;padding:22px
       <a href="../v2/index.html">Website V2</a>
       <a href="./" aria-current="page">Strategy</a>
     </nav>
+    <button class="mtoggle" type="button" aria-pressed="false" title="Turn the scroll animations on or off"><span>Motion</span><i aria-hidden="true"></i></button>
   </div>
   <nav class="secnav" aria-label="Strategy sections">
     <div class="wrap">
       <a href="#today">Today</a><a href="#works">What works</a><a href="#fix">The fix</a><a href="#niche">What wins</a><a href="#language">Language</a><a href="#content">Content</a><a href="#competitors">Competitors</a><a href="#position">Positioning</a><a href="#engine">Weekly engine</a><a href="#packaging">Titles</a><a href="#money">Monetization</a><a href="#road">Road map</a><a href="#income">Income</a><a href="#days30">30 days</a><a href="#week1">First week</a><a href="#kpis">KPIs</a>
     </div>
   </nav>
+  <div class="prog" aria-hidden="true"></div>
 </header>
 
 <main>
@@ -220,7 +266,7 @@ footer{background:var(--plum);color:var(--on-dark-2);font-size:13px;padding:22px
     <p class="fa" lang="fa" dir="rtl" style="align-self:flex-start">قوی‌تر شو، نه فقط لاغرتر</p>
     <p class="meta">Dubai · December 2026 · Strategy &amp; creative direction: Steve Nooshinfar</p>
   </div>
-  <img src="../assets/img/hero_wide.jpg" width="1600" height="1152" alt="Nastaran running up stone steps in a white sports top and blue leggings, with Dubai towers behind her">
+  <div class="hero-media"><img src="../assets/img/hero_wide.jpg" width="1600" height="1152" alt="Nastaran running up stone steps in a white sports top and blue leggings, with Dubai towers behind her"></div>
 </div>
 
 <section id="today">
@@ -465,13 +511,15 @@ footer{background:var(--plum);color:var(--on-dark-2);font-size:13px;padding:22px
 
 <section class="dark" id="days30">
   <div class="wrap">
+    <div class="pinbox">
     <p class="eyebrow">First 30 days · 22 Dec – 20 Jan</p>
     <h2 class="rv">Four weeks to a running channel.</h2>
-    <div class="grid g4 mt" style="color:var(--ink)">
+    <div class="hwin"><div class="grid g4 mt" style="color:var(--ink)">
       <div class="card week rv" style="background:var(--blush)"><p class="eyebrow">Week 1</p><b>Set up, shoot, launch</b><ul><li><b>Tue 22</b> · claim the channel, fix the bio</li><li><b>23–24 Dec</b> · Shoot 1</li><li><b>Sun 27</b> · L1 “25 MIN Glutes &amp; Legs” + trailer</li></ul></div>
       <div class="card week rv" style="background:var(--blush)"><p class="eyebrow">Week 2</p><b>21-Day Challenge starts</b><ul><li><b>Tue 29</b> · L2 “20 MIN Full Body” for beginners</li><li><b>Wed 30</b> · tailbone pain, in Persian</li><li><b>Fri 1 Jan</b> · first live class</li><li><b>Sun 3</b> · L4 “15 MIN Lower Belly”</li></ul></div>
       <div class="card week rv" style="background:var(--blush)"><p class="eyebrow">Week 3</p><b>Meels and Glute Builder</b><ul><li><b>Tue 5</b> · Shoot 2</li><li><b>Wed 6</b> · Persian Meels 1</li><li><b>Sun 10</b> · Glute Builder 4×4, Workout A</li></ul></div>
       <div class="card week rv" style="background:var(--blush)"><p class="eyebrow">Week 4</p><b>Coach talk, challenge finish</b><ul><li><b>Wed 13</b> · weight-loss mistakes, in Persian</li><li><b>Fri 15</b> · live class 2</li><li><b>Sun 17</b> · Glute Builder, Workout B</li><li><b>Mon 18</b> · challenge Day 21</li></ul></div>
+    </div></div>
     </div>
     <div class="grid g4 mt">
       <div class="rv"><p class="num" style="font-size:48px;color:var(--pink)">9</p><small style="color:var(--on-dark-2)">long-form videos</small></div>
@@ -539,28 +587,344 @@ footer{background:var(--plum);color:var(--on-dark-2);font-size:13px;padding:22px
 </main>
 <footer><div class="wrap">Prepared for Nastaran Nasiri · Dubai · December 2026. Projections are estimates, not guarantees.</div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 (function(){
-  document.body.classList.remove('no-js');
-  var els = document.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(function(e){ io.observe(e); });
+  var d = document, B = d.body, H = d.documentElement;
+  B.classList.remove('no-js');
+  var $$ = function(s, r){ return [].slice.call((r || d).querySelectorAll(s)); };
+  var reduce = !H.classList.contains('motion-on');
+  var mt = d.querySelector('.mtoggle');
+  if (mt) {
+    mt.setAttribute('aria-pressed', reduce ? 'false' : 'true');
+    mt.setAttribute('aria-label', reduce ? 'Motion off. Turn the scroll animations on' : 'Motion on. Turn the scroll animations off');
+    mt.addEventListener('click', function(){ try { localStorage.setItem('nn-motion', reduce ? 'on' : 'off'); } catch (_) {} location.reload(); });
+  }
+  var G = window.gsap, ST = window.ScrollTrigger, ok = !!(G && ST);
+  var prog = d.querySelector('.prog');
+
   // highlight the section link in view
-  var links = {}; document.querySelectorAll('.secnav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
-  var so = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var id = ({ credit: 'kpis' })[e.target.id] || e.target.id;
-      if (e.isIntersecting && links[id]) {
-        Object.keys(links).forEach(function(k){ links[k].classList.remove('on'); });
-        var a = links[id]; a.classList.add('on');
-        var w = a.parentNode; w.scrollLeft = a.offsetLeft - w.clientWidth / 2 + a.offsetWidth / 2;
-      }
+  if ('IntersectionObserver' in window) {
+    var links = {}; $$('.secnav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var id = ({ credit: 'kpis' })[e.target.id] || e.target.id;
+        if (e.isIntersecting && links[id]) {
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('on'); });
+          var a = links[id]; a.classList.add('on');
+          var w = a.parentNode; w.scrollLeft = a.offsetLeft - w.clientWidth / 2 + a.offsetWidth / 2;
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(function(s){ so.observe(s); });
+  }
+
+  // plain reveal (no GSAP, or reduced motion)
+  function plain(){
+    var els = $$('.rv');
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  if (!ok) {
+    H.classList.remove('pre');
+    plain();
+    if (prog) { var tk = 0; addEventListener('scroll', function(){ if (tk) return; tk = requestAnimationFrame(function(){ tk = 0; var m = H.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; }); }, { passive: true }); }
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  // smooth scroll
+  var lenis = null;
+  if (window.Lenis && !reduce) {
+    try {
+      lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } catch (e) { lenis = null; }
+  }
+  $$('.secnav a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var h = a.getAttribute('href'), t = d.querySelector(h);
+      if (!t || !lenis) return;
+      e.preventDefault();
+      lenis.scrollTo(t, { offset: -108, duration: 1.4 });
+      if (history.replaceState) history.replaceState(null, '', h);
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(function(s){ so.observe(s); });
+  });
+
+  if (prog) gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  // ---------- helpers ----------
+  function split(el, chars, undo){
+    var html = el.innerHTML, cl = el.cloneNode(true), units = [], frag = d.createDocumentFragment();
+    $$('br', cl).forEach(function(b){ b.parentNode.replaceChild(d.createTextNode(' '), b); });
+    var label = cl.textContent.replace(/\s+/g, ' ').trim();
+    [].slice.call(el.childNodes).forEach(function(n){
+      if (n.nodeType !== 3) { frag.appendChild(n.cloneNode(true)); return; }
+      n.textContent.split(/(\s+)/).forEach(function(p){
+        if (!p) return;
+        if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
+        var w = d.createElement('span'); w.className = 'sw';
+        if (chars) { Array.from(p).forEach(function(c){ var s = d.createElement('span'); s.className = 'sc'; s.textContent = c; w.appendChild(s); units.push(s); }); w.setAttribute('aria-hidden', 'true'); }
+        else { w.textContent = p; units.push(w); }
+        frag.appendChild(w);
+      });
+    });
+    el.innerHTML = ''; el.appendChild(frag);
+    if (chars) el.setAttribute('aria-label', label);
+    undo.push(function(){ el.innerHTML = html; if (chars) el.removeAttribute('aria-label'); });
+    return units;
+  }
+  function parseNum(el){
+    if (!el) return null;
+    var t = el.textContent, m = t.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+    if (!m || /\d/.test(m[3])) return null;
+    return { orig: t, pre: m[1], suf: m[3], val: parseFloat(m[2].replace(/,/g, '')), dec: (m[2].split('.')[1] || '').length, comma: m[2].indexOf(',') > -1 };
+  }
+  function fmt(p, v){
+    var s = p.comma ? v.toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }) : v.toFixed(p.dec);
+    return p.pre + s + p.suf;
+  }
+  // count-up: always finishes on the exact original string
+  function count(el, vars, undo){
+    var p = parseNum(el); if (!p || !p.val) return null;
+    var o = { v: 0 };
+    el.textContent = fmt(p, 0);
+    // screen readers get the real value while the visible number counts
+    var hadLabel = el.hasAttribute('aria-label');
+    if (!hadLabel) { el.setAttribute('aria-label', p.orig); el.setAttribute('role', 'text'); }
+    undo.push(function(){ el.textContent = p.orig; if (!hadLabel) { el.removeAttribute('aria-label'); el.removeAttribute('role'); } });
+    return gsap.to(o, Object.assign({ v: p.val, duration: 1.4, ease: 'power2.out',
+      onUpdate: function(){ el.textContent = this.progress() === 1 ? p.orig : fmt(p, o.v); },
+      onComplete: function(){ el.textContent = p.orig; } }, vars || {}));
+  }
+
+  var mm = gsap.matchMedia();
+  // pin condition is one query so a phone's toolbar changing the height never rebuilds the page mid-scroll
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)', desk: '(min-width: 981px)', pin: '(min-width: 981px) and (min-height: 640px)' }, function(ctx){
+    if (reduce) { plain(); return; }
+    var desk = ctx.conditions.desk, pinOK = ctx.conditions.pin, undo = [], done = new Set();
+    B.classList.add('gs');
+    var mark = function(a){ (a.forEach ? a : [a]).forEach(function(e){ if (e) done.add(e); }); return a; };
+    var T = function(){ return gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: 1 } }); };
+    var inView = function(trigger, tl, start){ ScrollTrigger.create({ trigger: trigger, start: start || 'top 85%', once: true, onEnter: function(){ tl.play(); } }); return tl; };
+    var addCount = function(tl, el, pos, dur){ var c = count(el, { duration: dur || 1.4 }, undo); if (c) tl.add(c, pos); };
+    var batchIn = function(els, from, to, start){
+      if (!els.length) return;
+      gsap.set(els, from);
+      ScrollTrigger.batch(els, { start: start || 'top 90%', once: true, onEnter: function(b){ ctx.add(function(){ gsap.to(b, Object.assign({ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, rotateX: 0, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: 'auto' }, to || {})); }); } });
+    };
+    var scrub = function(trigger, start, end, extra){ return Object.assign({ trigger: trigger, start: start, end: end, scrub: 0.6 }, extra || {}); };
+
+    // 1. "next slide" transitions + previous slide steps back
+    var slides = $$('main > section').filter(function(s){ return s.style.paddingTop !== '0px'; });
+    slides.forEach(function(s, i){
+      var w = s.querySelector('.wrap'), prev = s.previousElementSibling, pinned = pinOK && s.querySelector('.hwin');
+      gsap.fromTo(s, { clipPath: 'inset(90px 5% 0px 5% round 44px)' }, { clipPath: 'inset(0px 0% 0px 0% round 0px)', ease: 'none', scrollTrigger: scrub(s, 'top bottom', 'clamp(top 30%)', { scrub: 0.5 }) });
+      if (!pinned) gsap.fromTo(w, { y: 70 }, { y: 0, ease: 'none', scrollTrigger: scrub(s, 'top bottom', 'clamp(top 30%)', { scrub: 0.5 }) });
+      if (prev && prev.tagName === 'SECTION' && i < slides.length - 1 && !(pinOK && prev.querySelector('.hwin')))
+        gsap.fromTo(prev.querySelector('.wrap'), { opacity: 1, scale: 1, transformOrigin: '50% 100%' }, { opacity: 0.45, scale: 0.96, ease: 'none', scrollTrigger: scrub(s, 'top 45%', 'top top', { scrub: 0.5 }) });
+    });
+
+    // 2. hero: intro on load, parallax on scroll out
+    var hero = d.querySelector('.hero'), ht = hero.querySelector('.txt'), media = hero.querySelector('.hero-media'), himg = media.querySelector('img');
+    var h1c = split(ht.querySelector('h1'), true, undo);
+    gsap.timeline({ defaults: { ease: 'expo.out' } })
+      .fromTo(media, { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, 0)
+      .fromTo(himg, { scale: 1.4 }, { scale: 1.15, duration: 2.6 }, 0)
+      .from(ht.querySelector('.eyebrow'), { y: 20, opacity: 0, duration: 0.8 }, 0.2)
+      .from(h1c, { yPercent: 115, rotate: 10, opacity: 0, duration: 1.1, stagger: 0.035 }, 0.3)
+      .fromTo(ht.querySelector('.tag'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut' }, 0.9)
+      .from(ht.querySelector('.fa'), { y: 16, opacity: 0, duration: 1.2, ease: 'power2.out' }, 1.25)
+      .from(ht.querySelector('.meta'), { y: 10, opacity: 0, duration: 0.8 }, 1.4);
+    gsap.to(himg, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: hero, start: 0, end: 'bottom top', scrub: true } });
+    gsap.to(ht, { y: -90, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: hero, start: 0, end: 'bottom top', scrub: true } });
+
+    // h2 headlines: words rise in
+    $$('main section h2.rv').forEach(function(h){
+      if (h.closest('#fix')) return;
+      mark(h);
+      inView(h, T().from(split(h, false, undo), { yPercent: 100, opacity: 0, rotate: 4, transformOrigin: '0% 100%', stagger: 0.07 }), 'top 88%');
+    });
+
+    // 3. today: 3D flip + count-up, the two zeros pop
+    var tc = mark($$('#today .card'));
+    var t3 = T().from(tc, { rotateX: -75, y: 60, opacity: 0, transformOrigin: '50% 0%', transformPerspective: 900, stagger: 0.09, duration: 1.1 });
+    tc.forEach(function(c, i){
+      var n = c.querySelector('.num'), p = parseNum(n);
+      if (p && p.val) addCount(t3, n, 0.15 + i * 0.09, 1.5);
+      else t3.from(n, { scale: 0, rotate: -30, duration: 0.9, ease: 'back.out(3)' }, 0.55 + i * 0.09);
+    });
+    inView('#today .grid', t3);
+
+    // 4 + 7. bars grow and values count, scrubbed
+    $$('.bars').forEach(function(bars){
+      mark(bars);
+      var tl = gsap.timeline({ scrollTrigger: scrub(bars, 'top 85%', 'clamp(bottom 55%)') });
+      $$('.bar', bars).forEach(function(b, i){
+        tl.fromTo(b.querySelector('.fill'), { scaleX: 0 }, { scaleX: 1, ease: 'power2.out', duration: 1 }, i * 0.25)
+          .from(b.querySelector('.lbl'), { x: -30, opacity: 0, duration: 0.6, ease: 'power2.out' }, i * 0.25);
+        var c = count(b.querySelector('.v'), { duration: 1, ease: 'power2.out' }, undo); if (c) tl.add(c, i * 0.25);
+      });
+    });
+
+    // 5. the one fix: letters slam in (scrubbed), pills pop
+    var fh = mark(d.querySelector('#fix h2'));
+    gsap.timeline({ scrollTrigger: scrub('#fix', 'top 80%', 'clamp(top 25%)') })
+      .from(split(fh, true, undo), { scale: 2.4, opacity: 0, yPercent: -40, rotate: function(i){ return (i % 2 ? 1 : -1) * 14; }, transformOrigin: '50% 60%', stagger: 0.06, duration: 0.6, ease: 'power3.in' });
+    $$('.pills').forEach(function(p){
+      mark(p);
+      inView(p, T().from(p.children, { scale: 0, opacity: 0, rotate: -8, duration: 0.7, ease: 'back.out(2.2)', stagger: 0.14 }), 'top 90%');
+    });
+
+    // 6. what wins: rise + multipliers count
+    var nc = mark($$('#niche .card'));
+    var t6 = T().from(nc, { y: 90, opacity: 0, rotate: function(i){ return i % 2 ? 3 : -3; }, duration: 1.1, stagger: 0.12 });
+    nc.forEach(function(c, i){ addCount(t6, c.querySelector('.num'), 0.2 + i * 0.12, 1.6); });
+    inView('#niche .g2', t6);
+
+    // 7. language layers slide in from both sides
+    var lc = mark($$('#language .card'));
+    inView(lc[0].parentNode, T().from(lc[0], { x: -140, opacity: 0, rotate: -3, duration: 1.2 }).from(lc[1], { x: 140, opacity: 0, rotate: 3, duration: 1.2 }, 0.1));
+
+    // 8. tables: rows slide in, highlighted row glows
+    $$('.tbl').forEach(function(t){
+      mark(t);
+      var hl = t.querySelector('tr.hl'), tl = T().from(t.querySelector('thead'), { opacity: 0, duration: 0.6 }, 0).from($$('tbody tr', t), { x: -60, opacity: 0, duration: 0.9, stagger: 0.09 }, 0.05);
+      if (hl) { tl.add(function(){ hl.classList.add('glow'); }); undo.push(function(){ hl.classList.remove('glow'); }); }
+      inView(t, tl);
+    });
+
+    // 9. positioning: quote lights up word by word, gaps tick in, image reveal + parallax
+    var q = mark(d.querySelector('.big-quote'));
+    gsap.timeline({ scrollTrigger: scrub(q, 'top 85%', 'clamp(top 35%)') }).fromTo(split(q, false, undo), { opacity: 0.12 }, { opacity: 1, stagger: 0.3, duration: 1, ease: 'power2.out' });
+    var gp = mark($$('.gaps > div')), t9 = T();
+    gp.forEach(function(g, i){ t9.from(g, { x: -50, opacity: 0, duration: 0.9 }, i * 0.15).from(g.querySelector('span'), { scale: 0, rotate: -90, duration: 0.7, ease: 'back.out(3)' }, i * 0.15 + 0.1); });
+    inView('.gaps', t9, 'top 88%');
+    var pim = mark(d.querySelector('#position img'));
+    inView(pim, T().fromTo(pim, { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.inOut' }));
+    gsap.fromTo(pim, { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: pim, start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    // 10. engine: cards + flywheel lights up step by step, arrows draw
+    var ec = mark($$('#engine .card')), t10 = T().from(ec, { y: 80, opacity: 0, scale: 0.94, stagger: 0.1 });
+    ec.forEach(function(c, i){ addCount(t10, c.querySelector('.num'), 0.15 + i * 0.1, 1.1); });
+    inView('#engine .g4', t10);
+    var fl = mark(d.querySelector('.flow')), fs = $$('span', fl), fi = $$('i', fl);
+    var ft = gsap.timeline({ scrollTrigger: scrub(fl, 'top 88%', 'clamp(top 40%)') });
+    fs.forEach(function(s, i){
+      ft.fromTo(s, { opacity: 0.2, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, i);
+      if (fi[i]) ft.fromTo(fi[i], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, transformOrigin: '0% 50%', duration: 0.5, ease: 'none' }, i + 0.5);
+    });
+    ft.to(fs[fs.length - 1], { scale: 1.08, duration: 0.3, yoyo: true, repeat: 1 });
+
+    // 11. packaging: scores count, thumbnail assembles
+    var cols = mark($$('#packaging .g2 > div')), sc = $$('.scores > div', cols[0]);
+    var t11 = T().from(cols[0].querySelector('.eyebrow'), { opacity: 0, x: -20, duration: 0.6 }).from(sc, { x: -40, opacity: 0, stagger: 0.12, duration: 0.9 }, 0.1);
+    sc.forEach(function(r, i){ addCount(t11, r.querySelector('.num'), 0.15 + i * 0.12, 1.3); });
+    inView(cols[0], t11);
+    var th = cols[1].querySelector('.thumb'), bs = $$('.w b', th);
+    var t11b = T().from(cols[1].querySelector('.eyebrow'), { opacity: 0, x: -20, duration: 0.6 })
+      .from(th, { scale: 0.9, opacity: 0, duration: 0.9 }, 0.05)
+      .fromTo(th.querySelector('.pose'), { clipPath: 'inset(0% 100% 100% 0% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.1, ease: 'power3.inOut' }, 0.35)
+      .from(bs, { scale: 2.6, opacity: 0, rotate: -10, duration: 0.45, ease: 'power4.in', stagger: 0.22 }, 0.45)
+      .from(cols[1].querySelector('.lead'), { opacity: 0, y: 16, duration: 0.8 }, 1.2);
+    bs.forEach(function(b, i){ t11b.to(th, { y: 5, duration: 0.05, yoyo: true, repeat: 1, ease: 'power1.out' }, 0.9 + i * 0.22); });
+    inView(cols[1], t11b);
+
+    // 12. monetization: 3,000 -> 4,000 -> 8,000 (arrives last, with emphasis)
+    var mc = mark($$('#money .card')), t12 = T().from(mc.slice(0, 2), { y: 80, opacity: 0, stagger: 0.15 });
+    addCount(t12, mc[0].querySelector('.num'), 0.1, 1.2); addCount(t12, mc[1].querySelector('.num'), 0.25, 1.2);
+    t12.from(mc[2], { y: 140, scale: 0.82, opacity: 0, rotate: 2, duration: 1.1, ease: 'back.out(1.4)' }, 0.65);
+    addCount(t12, mc[2].querySelector('.num'), 0.8, 1.4);
+    t12.fromTo(mc[2].querySelector('.num'), { scale: 1 }, { scale: 1.18, transformOrigin: '0% 60%', duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, 2.15);
+    inView('#money .g3', t12);
+
+    // 13. road map: line draws with scroll, each dot pops as the line reaches it
+    var tlx = mark(d.querySelector('.tl')), items = $$(':scope > div', tlx), line = d.createElement('i'), fr = [];
+    line.className = 'tl-line'; line.setAttribute('aria-hidden', 'true'); tlx.appendChild(line); tlx.classList.add('drawn');
+    var measure = function(){ fr = items.map(function(it){ return desk ? it.offsetLeft / tlx.offsetWidth : it.offsetTop / tlx.offsetHeight; }); };
+    var lit = function(p){ items.forEach(function(it, i){ it.classList.toggle('lit', p >= fr[i] + 0.01); }); };
+    measure(); ScrollTrigger.addEventListener('refresh', measure);
+    gsap.fromTo(line, desk ? { scaleX: 0 } : { scaleY: 0 }, Object.assign(desk ? { scaleX: 1 } : { scaleY: 1 }, { ease: 'none', onUpdate: function(){ lit(this.progress()); },
+      scrollTrigger: scrub(tlx, desk ? 'top 75%' : 'top 80%', desk ? 'clamp(top 30%)' : 'clamp(bottom 55%)', { scrub: 0.5 }) }));
+    undo.push(function(){ ScrollTrigger.removeEventListener('refresh', measure); line.remove(); tlx.classList.remove('drawn'); items.forEach(function(it){ it.classList.remove('lit'); }); });
+
+    // 14. income: card slides in, ~$45K counts
+    var ic = mark(d.querySelector('#income .card.hi')), t14 = T().from(ic, { x: 90, opacity: 0, rotate: 2, duration: 1.2 });
+    addCount(t14, ic.querySelector('.num'), 0.2, 1.8);
+    inView(ic, t14);
+
+    // 15. 30 days: pinned horizontal slides on desktop, stacked entrances on mobile
+    var win = d.querySelector('#days30 .hwin'), wg = win.firstElementChild, wk = mark($$('.week', win));
+    if (pinOK) {
+      win.classList.add('hs');
+      var hb = d.createElement('i'); hb.className = 'hbar'; hb.setAttribute('aria-hidden', 'true'); win.appendChild(hb);
+      undo.push(function(){ win.classList.remove('hs'); hb.remove(); });
+      var dist = function(){ return Math.max(0, wg.scrollWidth - win.clientWidth); };
+      // pin the title + card row together, centred in the space under the 108px header
+      var box = win.parentNode, boxTop = function(){ return 'top ' + Math.round(108 + Math.max(16, (innerHeight - 108 - box.offsetHeight) / 2)) + 'px'; };
+      gsap.timeline({ scrollTrigger: { trigger: box, pin: box, start: boxTop, end: function(){ return '+=' + Math.round(dist() * 1.15); }, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1 } })
+        .fromTo(wg, { x: 0 }, { x: function(){ return -dist(); }, ease: 'none' }, 0)
+        .fromTo(hb, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
+      inView(win, T().from(wk, { x: 160, opacity: 0, rotateY: -25, transformPerspective: 1000, stagger: 0.1, duration: 1.1 }));
+    } else batchIn(wk, { y: 80, opacity: 0 });
+    var tot = mark($$('#days30 .wrap > .g4 > div')), t15 = T().from(tot, { y: 40, opacity: 0, stagger: 0.1 });
+    tot.forEach(function(t, i){ addCount(t15, t.querySelector('.num'), 0.1 + i * 0.1, 1.3); });
+    inView(tot[0].parentNode, t15, 'top 90%');
+
+    // 16. first week: ticks pop, checks draw, one by one
+    var rows = mark($$('#week1 .check > div'));
+    rows.forEach(function(r){ var i = r.querySelector('i'), g = d.createElement('span'), o = i.textContent; g.className = 'ck'; g.textContent = o; i.textContent = ''; i.appendChild(g); undo.push(function(){ i.textContent = o; }); });
+    gsap.set(rows, { opacity: 0, x: -30 }); gsap.set($$('#week1 .check i'), { scale: 0, rotate: -120 }); gsap.set($$('#week1 .ck'), { clipPath: 'inset(0% 100% 0% 0%)' });
+    ScrollTrigger.batch(rows, { start: 'top 90%', once: true, onEnter: function(b){ ctx.add(function(){
+      var tl = gsap.timeline();
+      b.forEach(function(r, k){ var t = k * 0.18;
+        tl.to(r, { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, t)
+          .to(r.querySelector('i'), { scale: 1, rotate: 0, duration: 0.6, ease: 'back.out(2.5)' }, t + 0.05)
+          .to(r.querySelector('.ck'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35, ease: 'power2.inOut' }, t + 0.4);
+      });
+    }); } });
+
+    // 17. KPIs: stagger + count-up
+    var kc = mark($$('#kpis .card'));
+    gsap.set(kc, { y: 70, opacity: 0, scale: 0.95 });
+    ScrollTrigger.batch(kc, { start: 'top 90%', once: true, onEnter: function(b){ ctx.add(function(){
+      gsap.to(b, { y: 0, opacity: 1, scale: 1, duration: 1, ease: 'expo.out', stagger: 0.1 });
+      b.forEach(function(c, k){ count(c.querySelector('.num'), { delay: 0.1 + k * 0.1 }, undo); });
+    }); } });
+
+    // 18. credit: name rises, role wipes, buttons pop; magnetic call/WhatsApp
+    var cr = d.querySelector('#credit'), cn = mark(cr.querySelector('.cname')), cl = $$('.links a', cr);
+    inView(cr, T().from(cr.querySelector('.eyebrow'), { opacity: 0, x: -20, duration: 0.6 })
+      .from(split(cn, true, undo), { yPercent: 110, opacity: 0, rotate: 6, stagger: 0.03 }, 0.1)
+      .fromTo(cr.querySelector('.role'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut' }, 0.6)
+      .from(cl, { scale: 0.6, opacity: 0, y: 20, stagger: 0.07, duration: 0.7, ease: 'back.out(2)' }, 0.7), 'top 88%');
+    if (matchMedia('(pointer: fine)').matches) $$('.links a.solid, .links a.wa', cr).forEach(function(a){
+      var xTo = gsap.quickTo(a, 'x', { duration: 0.4, ease: 'power3' }), yTo = gsap.quickTo(a, 'y', { duration: 0.4, ease: 'power3' }), r = null;
+      var en = function(){ r = a.getBoundingClientRect(); };
+      var mv = function(e){ if (!r) en(); xTo((e.clientX - r.left - r.width / 2) * 0.3); yTo((e.clientY - r.top - r.height / 2) * 0.4); };
+      var lv = function(){ r = null; xTo(0); yTo(0); };
+      a.addEventListener('mouseenter', en); a.addEventListener('mousemove', mv); a.addEventListener('mouseleave', lv);
+      undo.push(function(){ a.removeEventListener('mouseenter', en); a.removeEventListener('mousemove', mv); a.removeEventListener('mouseleave', lv); });
+    });
+
+    // everything else: eyebrows, leads, sources and remaining reveals
+    var under = function(e){ for (var p = e; p; p = p.parentElement) if (done.has(p)) return true; return false; };
+    batchIn($$('main section .rv, main section .wrap > .eyebrow, main section .pinbox > .eyebrow, main section .wrap > .lead, main section .wrap > .src').filter(function(e){ return !under(e); }), { opacity: 0, y: 40 });
+
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+    return function(){ undo.forEach(function(f){ f(); }); B.classList.remove('gs'); };
+  });
+  H.classList.remove('pre');
 })();
 </script>
 </body>

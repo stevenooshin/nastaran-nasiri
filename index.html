@@ -39,13 +39,35 @@ footer{margin-top:28px;font-size:14px;color:#9a9a9a}
 .links a{color:#eee;text-decoration:none;padding:8px 14px;border:1px solid #333;border-radius:999px;transition:background .3s,color .3s}
 .links a:hover{background:#fff;color:#000}
 .note{margin-top:6px;color:#666}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,3vw,36px)}
+.tabs a{color:#ddd;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border:1px solid #333;border-radius:999px;transition:background .3s,color .3s}
+.tabs a[aria-current]{background:#fff;color:#0b0b0b;border-color:#fff}
+.tabs a.strat{border-color:#ff2e88;color:#ff8fbf}
+.tabs a:not([aria-current]):hover{background:#1c1c1c}
+.strategy-card{position:relative;display:flex;align-items:center;gap:24px;margin-top:clamp(14px,2vw,28px);padding:clamp(22px,3vw,36px);border-radius:28px;overflow:hidden;isolation:isolate;text-decoration:none;color:#fff8fb;background:#2b1030}
+.strategy-card img{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover;z-index:-2;opacity:.55;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.strategy-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#2b1030 52%,rgba(43,16,48,.2))}
+.strategy-card:hover img{transform:scale(1.05)}
+.sc-txt{display:grid;gap:8px;flex:1;min-width:0}
+.sc-txt .tag{position:static;justify-self:start;background:#ff2e88;color:#2b1030}
+.sc-txt b{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.03em;line-height:1.02}
+.sc-txt span:last-child{color:#e7cfda;max-width:60ch}
+.strategy-card .go{background:#ff2e88;color:#2b1030}
+.strategy-card:hover .go{transform:rotate(-45deg)}
+@media(max-width:760px){.strategy-card img{width:100%;opacity:.25}.strategy-card::after{background:rgba(43,16,48,.55)}.strategy-card .go{display:none}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}a.card{min-height:52svh}}
 </style>
 </head>
 <body>
+<nav class="tabs" aria-label="Pages">
+  <a href="./" aria-current="page">Websites</a>
+  <a href="v1/index.html">Website V1</a>
+  <a href="v2/index.html">Website V2</a>
+  <a href="strategy/" class="strat">YouTube &amp; Instagram strategy</a>
+</nav>
 <header>
   <h1>Nastaran<br>Nasiri</h1>
-  <p>Two website directions for review. Open either one; each has a switch in its menu to jump to the other.</p>
+  <p>Two website directions for review, plus her YouTube &amp; Instagram growth plan. Open any of them; each website has a switch in its menu to jump to the other.</p>
 </header>
 <div class="grid">
   <a class="card v1" href="v1/index.html">
@@ -59,6 +81,15 @@ footer{margin-top:28px;font-size:14px;color:#9a9a9a}
     <div class="meta"><div><b>Monochrome</b><span>Black &amp; white · type-led · English</span></div><span class="go">→</span></div>
   </a>
 </div>
+<a class="strategy-card" href="strategy/">
+  <img src="assets/img/hero_wide.jpg" alt="" loading="lazy">
+  <div class="sc-txt">
+    <span class="tag">Strategy</span>
+    <b>YouTube &amp; Instagram growth plan</b>
+    <span>Launch YouTube · hybrid language · weekly engine · path to monetization · first 30 days</span>
+  </div>
+  <span class="go">→</span>
+</a>
 <footer>
   <div class="credit">
     <div class="who">

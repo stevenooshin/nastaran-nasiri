@@ -175,6 +175,7 @@ body:not(.no-js) .mtoggle{display:inline-flex}
 .mtoggle:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 @media (max-width:420px){.mtoggle span{display:none}.mtoggle{padding:8px}}
 @media (max-width:360px){.top .wrap{gap:6px}.tabs{gap:4px}.tabs a{padding:6px 8px;font-size:11px}.mtoggle{padding:6px}}
+@media (max-width:620px){.tabs{min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.mtoggle{flex:none}}
 
 /* responsive */
 @media (max-width:980px){
@@ -246,6 +247,7 @@ html.lenis{scroll-behavior:auto}
       <a href="../v1/index.html">Website V1</a>
       <a href="../v2/index.html">Website V2</a>
       <a href="./" aria-current="page">Strategy</a>
+      <a href="../quote/">Quote</a>
     </nav>
     <button class="mtoggle" type="button" aria-pressed="false" title="Turn the scroll animations on or off"><span>Motion</span><i aria-hidden="true"></i></button>
   </div>

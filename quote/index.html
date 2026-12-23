@@ -80,22 +80,27 @@ footer{margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-
 footer b{color:var(--ink)}
 footer a{text-decoration:none}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:8px;padding:10px;direction:ltr;background:rgba(236,236,240,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
+.menu{display:inline-flex;flex-wrap:wrap;gap:4px;margin-inline-end:auto}
+.menu a{font:600 13px "Inter","Vazirmatn",sans-serif;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px}
+.menu a:hover{background:#fff}
+.menu a[aria-current]{background:var(--ink);color:#fff}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 16px;direction:ltr;background:rgba(236,236,240,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
 .seg{display:inline-flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .seg button{border:0;background:transparent;font:600 13px "Inter","Vazirmatn",sans-serif;color:var(--mute);padding:6px 16px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .pdf{display:inline-flex;align-items:center;background:#fff;border-radius:999px;padding:6px 16px;font:600 13px "Inter","Vazirmatn",sans-serif;color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-@media screen and (max-width:640px){.meta,.hero,.why,ul.grid,.tiers,.packs{grid-template-columns:1fr}.head .row,.cta .row{flex-direction:column;align-items:flex-start}.sheet{padding:10px 10px}h1{font-size:20pt}.en h1{font-size:19pt}td.n,th.n{white-space:normal}}
+@media screen and (max-width:640px){.menu{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;justify-content:flex-start}.menu::-webkit-scrollbar{display:none}.menu{gap:1px}.menu a{font-size:12px;padding:6px 7px;white-space:nowrap}.meta,.hero,.why,ul.grid,.tiers,.packs{grid-template-columns:1fr}.head .row,.cta .row{flex-direction:column;align-items:flex-start}.sheet{padding:10px 10px}h1{font-size:20pt}.en h1{font-size:19pt}td.n,th.n{white-space:normal}}
 </style>
 </head>
 <body>
 
 <div class="bar">
+  <nav class="menu" aria-label="Pages"><a href="../">Home</a><a href="../v1/index.html">Website V1</a><a href="../v2/index.html">Website V2</a><a href="../strategy/">Strategy</a><a href="./" aria-current="page">Quote</a></nav>
   <div class="seg" role="group" aria-label="Language">
     <button type="button" data-set="fa" aria-pressed="true">فارسی</button>
     <button type="button" data-set="en" aria-pressed="false">English</button>
   </div>
-  <a class="pdf fa" href="Nastaran_Quote_FA.pdf" download>دانلود <bdi>PDF</bdi></a>
+  <a class="pdf fa" dir="rtl" href="Nastaran_Quote_FA.pdf" download>دانلود PDF</a>
   <a class="pdf en" href="Nastaran_Quote_EN.pdf" download>Download PDF</a>
 </div>
 
@@ -401,6 +406,9 @@ footer a{text-decoration:none}
   var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
   if(!q&&location.hash==='#en')q='en';
   set(q||'fa');
+  function showCur(){var m=document.querySelector('.menu'),c=m&&m.querySelector('[aria-current]');
+    if(m&&c&&m.scrollWidth>m.clientWidth){m.scrollLeft=c.offsetLeft+c.offsetWidth-m.clientWidth+8;}}
+  showCur();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(showCur);}
   var btns=document.querySelectorAll('[data-set]');
   for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
     var l=set(this.getAttribute('data-set'));

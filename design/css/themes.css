@@ -1,0 +1,54 @@
+/* Four colour directions. Every colour in the page comes from these variables. */
+:root,
+[data-theme="sky"]{
+  --name:"Pearl & Sky";
+  --bg:#F4F8FB; --bg-2:#EAF2F8;
+  --hero-1:#D6E7F4; --hero-2:#F4F9FD; --hero-glow:#FFFFFF;
+  --surface:#FFFFFF; --tile:#EEF4F9;
+  --glass:rgba(255,255,255,.58); --glass-line:rgba(255,255,255,.85);
+  --line:#DCE6EE;
+  --ink:#1D2B3A; --mute:#546373; --soft:#8796A5;
+  --accent:#3F76A6; --accent-text:#35648C; --accent-soft:#CFE2F1; --accent-ink:#FFFFFF;
+  --word-1:#FFFFFF; --word-2:#BDD6EB;
+  --band-1:#2E5A82; --band-2:#4F87B8; --band-ink:#FFFFFF;
+  --shadow:0 24px 60px -28px rgba(29,43,58,.28);
+}
+[data-theme="blush"]{
+  --name:"Sand & Blush";
+  --bg:#F8F3EE; --bg-2:#F2E9E1;
+  --hero-1:#EFDCD3; --hero-2:#FBF6F2; --hero-glow:#FFF9F5;
+  --surface:#FFFDFB; --tile:#F3EAE3;
+  --glass:rgba(255,251,247,.6); --glass-line:rgba(255,255,255,.85);
+  --line:#E8DCD2;
+  --ink:#3F3532; --mute:#6A5C57; --soft:#9C8D86;
+  --accent:#A0636A; --accent-text:#814F55; --accent-soft:#EED6D4; --accent-ink:#FFFFFF;
+  --word-1:#FFFFFF; --word-2:#E8C9C5;
+  --band-1:#8C5A5F; --band-2:#B0777A; --band-ink:#FFFFFF;
+  --shadow:0 24px 60px -28px rgba(63,53,50,.3);
+}
+[data-theme="sage"]{
+  --name:"Sage & Linen";
+  --bg:#F5F4EE; --bg-2:#ECEDE4;
+  --hero-1:#D8E2D3; --hero-2:#F6F6F0; --hero-glow:#FFFFFB;
+  --surface:#FFFFFC; --tile:#EBEEE5;
+  --glass:rgba(255,255,250,.58); --glass-line:rgba(255,255,255,.85);
+  --line:#DEE2D6;
+  --ink:#2F3730; --mute:#586156; --soft:#8C9588;
+  --accent:#577A5C; --accent-text:#48654C; --accent-soft:#D3E0D1; --accent-ink:#FFFFFF;
+  --word-1:#FFFFFF; --word-2:#C3D3C0;
+  --band-1:#4A6A4F; --band-2:#6F8D71; --band-ink:#FFFFFF;
+  --shadow:0 24px 60px -28px rgba(47,55,48,.28);
+}
+[data-theme="lilac"]{
+  --name:"Lilac Mist";
+  --bg:#F6F4FA; --bg-2:#EEEAF5;
+  --hero-1:#E2DAF1; --hero-2:#F8F6FC; --hero-glow:#FFFFFF;
+  --surface:#FFFFFF; --tile:#EFEBF6;
+  --glass:rgba(255,255,255,.58); --glass-line:rgba(255,255,255,.85);
+  --line:#E3DEEC;
+  --ink:#352C47; --mute:#615975; --soft:#8F88A2;
+  --accent:#7462A3; --accent-text:#64538E; --accent-soft:#DED6EE; --accent-ink:#FFFFFF;
+  --word-1:#FFFFFF; --word-2:#CFC3E6;
+  --band-1:#5E4F8A; --band-2:#8D7CBB; --band-ink:#FFFFFF;
+  --shadow:0 24px 60px -28px rgba(53,44,71,.3);
+}
